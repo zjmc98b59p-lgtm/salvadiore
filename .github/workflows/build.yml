@@ -1,0 +1,21 @@
+name: Build LockClock16
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Theos
+        uses: waruhachi/theos-action@v2.6.6
+
+      - name: Build .deb
+        run: make package FINALPACKAGE=1
+
+      - name: Upload .deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: LockClock16-iOS12-deb
+          path: packages/*.deb
