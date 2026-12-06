@@ -1,0 +1,9 @@
+Package: com.salvadiore.lockclock16
+Name: LockClock16
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Крупные жирные часы и дата сверху на экране блокировки в стиле iOS 16 для iOS 12
+Maintainer: Salvadiore
+Author: Salvadiore
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000)
