@@ -28,13 +28,8 @@
     UIView *dateView = [self valueForKey:@"_dateSubtitleView"];
 
     if (timeLbl) {
-        // Крупный жирный шрифт в стиле iOS 16
-        UIFontDescriptor *desc = [[UIFont systemFontOfSize:86 weight:UIFontWeightHeavy] fontDescriptor];
-        // Пробуем включить округлые формы символов, если поддерживается системой
-        UIFontDescriptor *roundedDesc = [desc fontDescriptorWithDesign:UIFontDescriptorSystemDesignRounded];
-        UIFont *clockFont = roundedDesc ? [UIFont fontWithDescriptor:roundedDesc size:86] : [UIFont systemFontOfSize:86 weight:UIFontWeightHeavy];
-
-        timeLbl.font = clockFont;
+        // Жирный шрифт, полностью совместимый с iOS 12 SDK
+        timeLbl.font = [UIFont systemFontOfSize:86 weight:UIFontWeightHeavy];
 
         // Мягкая тень для читаемости на светлых обоях
         timeLbl.layer.shadowColor = [UIColor blackColor].CGColor;
@@ -57,7 +52,6 @@
     }
 }
 
-// Увеличиваем область контейнера, чтобы крупные цифры не обрезались снизу
 - (CGRect)bounds {
     CGRect b = %orig;
     if (b.size.height < 130) {
@@ -67,3 +61,4 @@
 }
 
 %end
+
